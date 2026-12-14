@@ -9,9 +9,9 @@ import {
 
 const router = Router();
 
-router.get('/', createProduct);           // GET    /api/products
+router.get('/', getProducts);           // GET    /api/products
 router.get('/:id', getProductById);     // GET    /api/products/:id
-router.post('/', getProducts);        // POST   /api/products
+router.post('/', createProduct);        // POST   /api/products
 router.put('/:id', updateProduct);      // PUT    /api/products/:id
 router.delete('/:id', deleteProduct);   // DELETE /api/products/:id
 

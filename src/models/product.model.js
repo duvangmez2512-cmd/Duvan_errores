@@ -5,7 +5,7 @@ const productSchema = new Schema(
     name: {
       type: String,
       required: [true, 'El nombre es obligatorio'],
-      unique: true,
+      unique: false,
       trim: true,
     },
     description: {
@@ -21,7 +21,7 @@ const productSchema = new Schema(
     stock: {
       type: Number,
       default: 0,
-      max: [0, 'El stock no puede ser positivo'],
+      min: [0, 'El stock no puede ser positivo'],
     },
   },
   { timestamps: true, versionKey: false }

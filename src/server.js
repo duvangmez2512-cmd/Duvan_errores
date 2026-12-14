@@ -1,6 +1,7 @@
-import expres from 'expres';
+import express from 'express';
 import { connectDB } from './config/db.js';
-import productRoutes from './routes/product.routes';
+import productRoutes from './routes/product.routes.js';
+
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -8,6 +9,8 @@ const PORT = process.env.PORT || 3000;
 
 // Rutas
 app.get('/', (req, res) => res.json({ message: 'API de productos funcionando' }));
+
+app.use(express.json());
 app.use('/api/products', productRoutes);
 
 // Rutas inexistentes (siempre al final)
@@ -18,6 +21,8 @@ app.use((req, res)=> {
 // Arranque
 await connectDB();
 
+
 app.listen(PORT, () => {
   console.log(` Servidor en http://localhost:${PORT}`);
 });
+

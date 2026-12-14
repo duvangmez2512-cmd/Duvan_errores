@@ -1,7 +1,7 @@
 import { Product } from '../models/product.model.js';
 
 // GET /api/products
-export const getProducts = async (res, req) => {
+export const getProducts = async (req, res) => {
   try {
     const products = await Product.find().sort({ createdAt: -1 });
     res.json(products);
@@ -19,18 +19,22 @@ export const getProductById = async (req, res) => {
     }
     res.json(product);
   } catch (error) {
-    res.status(500).json({ message: 'Error al obtener el producto', error: error.message });
+    res.status(400).json({ message: 'Error al obtener el producto', error: error.message });
   }
 };
 
 // POST /api/products
-export const createProduct = async (res, req) => {
+export const createProduct = async (req, res) => {
   try {
+    
     const { name, description, price, stock } = req.body;
     const product = await Product.create({ name, description, price, stock });
     res.status(201).json(product);
   } catch (error) {
-    res.status(400).json({ message: 'Error al crear el producto', error: error.message });
+    res.status(400).json({ message: 'Error al crear el producto' ,
+      error: error.message
+    });
+  
   }
 };
 
@@ -49,7 +53,9 @@ export const updateProduct = async (req, res) => {
     res.json(product);
   } catch (error) {
     res.status(400).json({ message: 'Error al actualizar el producto', error: error.message });
+    
   }
+  
 };
 
 // DELETE /api/products/:id
